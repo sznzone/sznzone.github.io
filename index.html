@@ -6,407 +6,1078 @@
   <title>SZNZONE — Tolgahan Sezen</title>
   <style>
     :root {
-      --bg: #05070b;
-      --card: rgba(17, 21, 30, 0.85);
-      --card-hover: rgba(25, 31, 45, 0.95);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hi: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #2563eb;
-      --green: #10b981;
-      --radius: 18px;
+      --bg: #08090c;
+      --surface: #12141a;
+      --surface-2: #181c24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f6fb;
+      --muted: #98a0b3;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --orange-1: #ff8c1a;
+      --orange-2: #e05a00;
+      --red-1: #f43f5e;
+      --red-2: #be123c;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --max-w: 460px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.22), transparent 50%),
-        radial-gradient(circle at 10% 35%, rgba(56, 189, 248, 0.10), transparent 40%),
+        radial-gradient(circle at 50% -8%, rgba(37, 99, 235, 0.18), transparent 48%),
+        radial-gradient(circle at 85% 18%, rgba(255, 140, 26, 0.09), transparent 36%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 64px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    .wrap { max-width: 440px; margin: 0 auto; }
+    button, input {
+      font-family: inherit;
+    }
 
-    /* Header */
-    .nav {
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px 16px 104px;
+    }
+
+    /* Top Bar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 24px;
     }
 
-    .logo {
+    .brand-logo {
+      font-size: 1.15rem;
       font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.06em;
-      display: flex;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .logo-badge {
-      width: 9px;
-      height: 9px;
+    .brand-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      background: var(--blue);
+      box-shadow: 0 0 12px var(--blue);
     }
 
-    .tabs {
-      display: flex;
-      background: rgba(255, 255, 255, 0.04);
+    .seg-control {
+      display: inline-flex;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
       padding: 3px;
+      border-radius: var(--radius-pill);
     }
 
-    .tab {
+    .seg-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
       padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: 0.2s;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .tab.active {
-      background: linear-gradient(135deg, var(--accent-2), #1d4ed8);
-      color: #fff;
+    .seg-btn.active {
+      background: #232836;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     }
 
-    /* Profile Card */
-    .profile-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 18px;
+    /* Profile Hero */
+    .hero {
       text-align: center;
-      backdrop-filter: blur(12px);
-      margin-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 14px;
     }
 
     .avatar {
-      width: 86px;
-      height: 86px;
-      margin: 0 auto 14px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
+      border: 2px solid var(--border-strong);
       background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 2px solid var(--border-hi);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      color: var(--accent);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.18);
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      overflow: hidden;
+      cursor: pointer;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #a7f3d0;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-upload-btn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 2px solid var(--bg);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .avatar-upload-btn:hover {
+      background: var(--blue-hover);
+      transform: scale(1.06);
+    }
+
+    .avatar-actions {
+      display: none;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .name {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .bio {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .social-row {
+    body.is-editing .avatar-actions {
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
     }
 
-    .social-btn {
-      padding: 7px 13px;
-      border-radius: 12px;
+    .mini-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 4px 11px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #avatarFileInput {
+      display: none;
+    }
+
+    .hero-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+
+    .hero-role {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
+      display: grid;
+      place-items: center;
       color: #cbd5e1;
-      transition: 0.2s;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    .social-btn:hover {
-      border-color: var(--border-hi);
-      color: #fff;
+    .social-link:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
       transform: translateY(-1px);
     }
 
-    /* Section Title */
-    .label {
+    /* Section Headings */
+    .section-label {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 18px 4px 10px;
+      text-align: center;
+      margin: 22px 0 11px;
     }
 
-    /* Cards */
-    .grid-2 {
+    /* 2x2 Bento Grid */
+    .bento-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .card {
-      background: var(--card);
+    .bento-card {
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      transition: 0.2s;
-      display: block;
-    }
-
-    .card:hover {
-      background: var(--card-hover);
-      border-color: var(--border-hi);
-      transform: translateY(-2px);
-    }
-
-    .card-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .card-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .primary-cta {
-      margin-top: 12px;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(135deg, #2563eb, #0284c7);
-      border-radius: var(--radius);
-      padding: 16px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
-      transition: 0.2s;
+      gap: 11px;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      min-height: 70px;
     }
 
-    .primary-cta:hover {
-      filter: brightness(1.07);
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
       transform: translateY(-1px);
     }
 
-    .nl-box {
-      margin-top: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+    .bento-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.88rem;
     }
 
-    .nl-box h3 { font-size: 0.95rem; margin-bottom: 4px; }
-    .nl-box p { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
-
-    .nl-row { display: flex; gap: 8px; }
-
-    .nl-row input {
-      flex: 1;
+    .bento-text {
       min-width: 0;
-      background: #090d14;
+      flex: 1;
+    }
+
+    .bento-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bento-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Primary CTA */
+    .cta-banner {
+      position: relative;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #2b6ef3, #1d4ed8);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .cta-banner:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cta-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cta-arrow {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.1rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Mail Box */
+    .mail-card {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+    }
+
+    .mail-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mail-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .mail-address-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0c0e13;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      color: #fff;
-      font-size: 0.85rem;
-      outline: none;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      word-break: break-all;
     }
 
-    .nl-row input:focus { border-color: var(--accent); }
+    .mail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
 
-    .nl-row button {
-      background: var(--accent-2);
-      color: #fff;
-      border: none;
+    .action-btn {
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 0 16px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
       font-weight: 600;
-      font-size: 0.85rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s ease;
     }
 
-    .nl-msg {
-      font-size: 0.78rem;
-      color: var(--accent);
+    .action-btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .action-btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .action-btn.secondary:hover {
+      background: #232836;
+    }
+
+    .mail-status {
       margin-top: 8px;
-      min-height: 16px;
+      font-size: 0.78rem;
+      color: #60a5fa;
+      min-height: 18px;
     }
 
-    .stack-list {
-      display: flex;
-      flex-direction: column;
+    /* Gear / Tools Dual Cards */
+    .dual-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .hidden { display: none; }
+    .promo-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 15px 14px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
 
-    @media (max-width: 380px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .nl-row { flex-direction: column; }
-      .nl-row button { padding: 10px; }
+    .promo-card:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .promo-orange {
+      background: linear-gradient(145deg, var(--orange-1), var(--orange-2));
+      color: #fff;
+    }
+
+    .promo-red {
+      background: linear-gradient(145deg, var(--red-1), var(--red-2));
+      color: #fff;
+    }
+
+    .promo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .promo-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    /* Portfolio Tab */
+    .portfolio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 99, 235, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-chip {
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Link edit badge shown in edit mode */
+    .link-edit-badge {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.65);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    body.is-editing .link-edit-badge {
+      display: inline-block;
+    }
+
+    .social-link .link-edit-badge {
+      top: -6px;
+      right: -6px;
+      padding: 1px 5px;
+      font-size: 0.62rem;
+    }
+
+    /* Floating Customize Bar */
+    .customize-bar {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .customize-pill {
+      background: #171a22;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 10px 15px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .customize-pill.editing {
+      background: var(--blue);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .reset-pill {
+      display: none;
+      background: #24171a;
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    body.is-editing .reset-pill {
+      display: inline-block;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed rgba(96, 165, 250, 0.85);
+      border-radius: 6px;
+      padding: 1px 4px;
+    }
+
+    @media (max-width: 400px) {
+      .bento-grid,
+      .dual-cards,
+      .mail-actions {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <div class="logo">
-        <span class="logo-badge"></span>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <a href="#top" class="brand-logo" data-edit-key="brandName" data-editable>
+        <span class="brand-dot"></span>
         <span>SZNZONE</span>
-      </div>
-      <div class="tabs">
-        <button class="tab" id="btnPort" onclick="showTab('port')">Portfolio</button>
-        <button class="tab active" id="btnLinks" onclick="showTab('links')">Links</button>
-      </div>
+      </a>
+
+      <nav class="seg-control" aria-label="Görünüm seçimi">
+        <button type="button" class="seg-btn" id="tabPortfolio" data-tab="portfolio">Portfolio</button>
+        <button type="button" class="seg-btn active" id="tabLinks" data-tab="links">Links</button>
+      </nav>
     </header>
 
-    <section class="profile-box">
-      <div class="avatar">SZ</div>
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>AI &amp; Database Systems</span>
+    <!-- Profile Hero -->
+    <section class="hero" id="top">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatarBox" title="Profil fotoğrafını değiştir">
+          <span id="avatarInitials">SZ</span>
+        </div>
+        <button type="button" class="avatar-upload-btn" id="avatarUploadBtn" title="Profil fotoğrafı yükle" aria-label="Profil fotoğrafı yükle">
+          &#128247;
+        </button>
+        <input type="file" id="avatarFileInput" accept="image/*" />
       </div>
-      <h1 class="name">Tolgahan Sezen</h1>
-      <p class="bio">Veri Tabanı Programcısı • Yapay Zeka &amp; Otomasyon Üreticisi</p>
-      <div class="social-row">
-        <a class="social-btn" href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
-        <a class="social-btn" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="social-btn" href="mailto:hello.sznzone@gmail.com">E-posta</a>
+
+      <div class="avatar-actions">
+        <button type="button" class="mini-btn" id="changeAvatarTextBtn">Fotoğraf Seç</button>
+        <button type="button" class="mini-btn" id="removeAvatarBtn">Fotoğrafı Kaldır</button>
+      </div>
+
+      <h1 class="hero-name" data-edit-key="heroName" data-editable>Tolgahan Sezen</h1>
+      <p class="hero-role" data-edit-key="heroRole" data-editable>Database &amp; AI Builder • SZNZONE</p>
+
+      <div class="socials">
+        <a class="social-link" data-url-key="urlInstagram" href="https://instagram.com/sznzone" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <span class="link-edit-badge" data-edit-url="urlInstagram">Link</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+
+        <a class="social-link" data-url-key="urlGithub" href="https://github.com/sznzone" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <span class="link-edit-badge" data-edit-url="urlGithub">Link</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10Z"></path>
+          </svg>
+        </a>
+
+        <a class="social-link" data-url-key="urlYoutube" href="https://youtube.com/@sznzone" target="_blank" rel="noreferrer" aria-label="YouTube">
+          <span class="link-edit-badge" data-edit-url="urlYoutube">Link</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.5 31.4 31.4 0 0 0 .5 12a31.4 31.4 0 0 0 .5 4.5 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 23.5 12a31.4 31.4 0 0 0-.5-4.5ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"></path>
+          </svg>
+        </a>
+
+        <a class="social-link" data-url-key="urlEmail" href="mailto:sznzonedata.tech@gmail.com" aria-label="E-posta">
+          <span class="link-edit-badge" data-edit-url="urlEmail">Link</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
       </div>
     </section>
 
-    <!-- LINKS -->
-    <main id="viewLinks">
-      <div class="label">Uzmanlık &amp; Üretim</div>
-      <div class="grid-2">
-        <a class="card" href="#port" onclick="showTab('port'); return false;">
-          <div class="card-tag">01 / DATA</div>
-          <div class="card-title">Database &amp; SQL</div>
-          <div class="card-sub">Veri tabanı mimarisi</div>
+    <!-- LINKS VIEW -->
+    <main id="linksView">
+      <div class="section-label" data-edit-key="secFocus" data-editable>ODAK &amp; EKOSİSTEM</div>
+
+      <div class="bento-grid">
+        <a class="bento-card" data-url-key="card1Url" href="#portfolio">
+          <span class="link-edit-badge" data-edit-url="card1Url">Link</span>
+          <div class="bento-icon" style="color:#60a5fa;">SQL</div>
+          <div class="bento-text">
+            <div class="bento-title" data-edit-key="card1Title" data-editable>Database &amp; Veri</div>
+            <div class="bento-sub" data-edit-key="card1Sub" data-editable>Şema, sorgu ve yapı</div>
+          </div>
         </a>
-        <a class="card" href="#port" onclick="showTab('port'); return false;">
-          <div class="card-tag">02 / AI</div>
-          <div class="card-title">AI Workflows</div>
-          <div class="card-sub">Yapay zeka otomasyonu</div>
+
+        <a class="bento-card" data-url-key="card2Url" href="#portfolio">
+          <span class="link-edit-badge" data-edit-url="card2Url">Link</span>
+          <div class="bento-icon" style="color:#34d399;">AI</div>
+          <div class="bento-text">
+            <div class="bento-title" data-edit-key="card2Title" data-editable>AI Workflows</div>
+            <div class="bento-sub" data-edit-key="card2Sub" data-editable>Otomasyon &amp; araçlar</div>
+          </div>
         </a>
-        <a class="card" href="#port" onclick="showTab('port'); return false;">
-          <div class="card-tag">03 / LAB</div>
-          <div class="card-title">SZNZONE Lab</div>
-          <div class="card-sub">Araçlar &amp; projeler</div>
+
+        <a class="bento-card" data-url-key="card3Url" href="#portfolio">
+          <span class="link-edit-badge" data-edit-url="card3Url">Link</span>
+          <div class="bento-icon" style="color:#f59e0b;">SZN</div>
+          <div class="bento-text">
+            <div class="bento-title" data-edit-key="card3Title" data-editable>SZNZONE Lab</div>
+            <div class="bento-sub" data-edit-key="card3Sub" data-editable>Deneyler &amp; üretimler</div>
+          </div>
         </a>
-        <a class="card" href="#port" onclick="showTab('port'); return false;">
-          <div class="card-tag">04 / GEAR</div>
-          <div class="card-title">Setup &amp; Araçlar</div>
-          <div class="card-sub">Kullandığım sistemler</div>
+
+        <a class="bento-card" data-url-key="card4Url" href="#portfolio">
+          <span class="link-edit-badge" data-edit-url="card4Url">Link</span>
+          <div class="bento-icon" style="color:#c084fc;">SYS</div>
+          <div class="bento-text">
+            <div class="bento-title" data-edit-key="card4Title" data-editable>Teknik Sistemler</div>
+            <div class="bento-sub" data-edit-key="card4Sub" data-editable>Analiz ve kurgular</div>
+          </div>
         </a>
       </div>
 
-      <a class="primary-cta" href="mailto:hello.sznzone@gmail.com?subject=SZNZONE%20Is%20Birligi">
-        <span>1:1 AI &amp; Otomasyon İletişim</span>
-        <span>&#8599;</span>
+      <a class="cta-banner" data-url-key="ctaUrl" href="mailto:sznzonedata.tech@gmail.com?subject=SZNZONE%20-%20AI%20%26%20Otomasyon%20Iletisim">
+        <span class="link-edit-badge" data-edit-url="ctaUrl">Link</span>
+        <div class="cta-left">
+          <span style="font-size:1.15rem;">&#128172;</span>
+          <span class="cta-title" data-edit-key="ctaTitle" data-editable>1:1 AI &amp; Otomasyon İletişim</span>
+        </div>
+        <span class="cta-arrow">&#8599;</span>
       </a>
 
-      <div class="nl-box">
-        <h3>Haftalık AI &amp; Araç Notları</h3>
-        <p>Kullandığım en verimli yapay zeka araçları ve pratik sistem notları.</p>
-        <form class="nl-row" onsubmit="subMail(event)">
-          <input type="email" id="mailInput" placeholder="ornek@email.com" required />
-          <button type="submit">Katıl</button>
-        </form>
-        <div class="nl-msg" id="mailMsg"></div>
+      <section class="mail-card" aria-label="Doğrudan e-posta bağlantısı">
+        <div class="mail-head">
+          <span>&#9993;&#65039;</span>
+          <span data-edit-key="mailHead" data-editable>Doğrudan E-posta</span>
+        </div>
+        <p class="mail-desc" data-edit-key="mailDesc" data-editable>
+          Proje, iş birliği veya otomasyon talepleri için doğrudan mail adresime ulaşabilirsin.
+        </p>
+
+        <div class="mail-address-box">
+          <span id="mailDisplayText" data-edit-key="mailAddress" data-editable>sznzonedata.tech@gmail.com</span>
+        </div>
+
+        <div class="mail-actions">
+          <button type="button" class="action-btn primary" id="openMailBtn">Mail Uygulamasını Aç</button>
+          <button type="button" class="action-btn secondary" id="copyMailBtn">Adresi Kopyala</button>
+        </div>
+        <div class="mail-status" id="mailStatus"></div>
+      </section>
+
+      <div class="section-label" data-edit-key="secGear" data-editable>ARAÇLAR &amp; EKİPMAN</div>
+
+      <div class="dual-cards">
+        <a class="promo-card promo-orange" data-url-key="promo1Url" href="#portfolio">
+          <span class="link-edit-badge" data-edit-url="promo1Url">Link</span>
+          <div class="promo-top">
+            <span>&#128722;</span>
+            <span>SZNZONE</span>
+          </div>
+          <div class="promo-title" data-edit-key="promo1Title" data-editable>AI Araçlarım</div>
+        </a>
+
+        <a class="promo-card promo-red" data-url-key="promo2Url" href="#portfolio">
+          <span class="link-edit-badge" data-edit-url="promo2Url">Link</span>
+          <div class="promo-top">
+            <span>&#9889;</span>
+            <span>Setup</span>
+          </div>
+          <div class="promo-title" data-edit-key="promo2Title" data-editable>Ekipmanlarım</div>
+        </a>
       </div>
     </main>
 
-    <!-- PORTFOLIO -->
-    <section id="viewPort" class="hidden">
-      <div class="label">Projeler &amp; Sistemler</div>
-      <div class="stack-list">
-        <div class="card">
-          <div class="card-tag">WEB / MARKA</div>
-          <div class="card-title">SZNZONE Dijital Vitrin</div>
-          <div class="card-sub">Kişisel marka, proje ve iletişim kanallarını tek merkezde toplayan mobil arayüz.</div>
-        </div>
-        <div class="card">
-          <div class="card-tag">DATABASE</div>
-          <div class="card-title">İlişkisel Veri Tabanı Tasarımı</div>
-          <div class="card-sub">SQL tabanlı veri modelleme, sorgu optimizasyonu ve arka plan veri yapıları.</div>
-        </div>
-        <div class="card">
-          <div class="card-tag">AI AUTOMATION</div>
-          <div class="card-title">Yapay Zeka İş Akışları</div>
-          <div class="card-sub">İçerik, veri işleme ve günlük işleri hızlandıran yapay zeka destekli üretim kurguları.</div>
-        </div>
+    <!-- PORTFOLIO VIEW -->
+    <section id="portfolioView" class="hidden" aria-label="Portföy">
+      <div class="section-label" data-edit-key="secPortfolio" data-editable>SEÇİLİ ÇALIŞMALAR &amp; ALANLAR</div>
+
+      <div class="portfolio-list">
+        <article class="project-card">
+          <h2 class="project-name" data-edit-key="proj1Title" data-editable>SZNZONE Dijital Vitrin &amp; Hub</h2>
+          <p class="project-desc" data-edit-key="proj1Desc" data-editable>
+            Kişisel marka, projeler, araçlar ve iletişim kanallarını tek merkezde toplayan mobil öncelikli arayüz.
+          </p>
+          <div class="project-stack">
+            <span class="stack-chip">HTML / CSS</span>
+            <span class="stack-chip">UI Design</span>
+            <span class="stack-chip">SZNZONE</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h2 class="project-name" data-edit-key="proj2Title" data-editable>İlişkisel Veri &amp; Sorgu Mimarisi</h2>
+          <p class="project-desc" data-edit-key="proj2Desc" data-editable>
+            Tablo modelleme, veri bütünlüğü, sorgu kurgusu ve yapay zeka destekli sistemler için temiz veri altyapısı.
+          </p>
+          <div class="project-stack">
+            <span class="stack-chip">SQL</span>
+            <span class="stack-chip">Data Modeling</span>
+            <span class="stack-chip">Automation</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h2 class="project-name" data-edit-key="proj3Title" data-editable>Yapay Zeka Destekli İş Akışları</h2>
+          <p class="project-desc" data-edit-key="proj3Desc" data-editable>
+            Üretim, araştırma ve tekrarlayan iş adımlarını hızlandıran prompt, otomasyon ve araç kombinasyonları.
+          </p>
+          <div class="project-stack">
+            <span class="stack-chip">LLM Workflows</span>
+            <span class="stack-chip">Prompting</span>
+            <span class="stack-chip">Productivity</span>
+          </div>
+        </article>
       </div>
     </section>
   </div>
 
+  <!-- Floating Customize Bar -->
+  <div class="customize-bar">
+    <button type="button" class="reset-pill" id="resetBtn" title="Varsayılana dön">Sıfırla</button>
+    <button type="button" class="customize-pill" id="customizeBtn">
+      <span>&#9998;</span>
+      <span id="customizeLabel">Düzenle</span>
+    </button>
+  </div>
+
   <script>
-    function showTab(tab) {
-      const isPort = tab === "port";
-      document.getElementById("viewPort").classList.toggle("hidden", !isPort);
-      document.getElementById("viewLinks").classList.toggle("hidden", isPort);
-      document.getElementById("btnPort").classList.toggle("active", isPort);
-      document.getElementById("btnLinks").classList.toggle("active", !isPort);
+    const STORAGE_TEXT_KEY = "sznzone_texts_v1";
+    const STORAGE_URL_KEY = "sznzone_urls_v1";
+    const STORAGE_AVATAR_KEY = "sznzone_avatar_v1";
+
+    const DEFAULT_MAIL = "sznzonedata.tech@gmail.com";
+
+    // Tab switching
+    const tabLinks = document.getElementById("tabLinks");
+    const tabPortfolio = document.getElementById("tabPortfolio");
+    const linksView = document.getElementById("linksView");
+    const portfolioView = document.getElementById("portfolioView");
+
+    function switchTab(tabName) {
+      const isPortfolio = tabName === "portfolio";
+      tabPortfolio.classList.toggle("active", isPortfolio);
+      tabLinks.classList.toggle("active", !isPortfolio);
+      portfolioView.classList.toggle("hidden", !isPortfolio);
+      linksView.classList.toggle("hidden", isPortfolio);
     }
 
-    function subMail(e) {
-      e.preventDefault();
-      const inp = document.getElementById("mailInput");
-      document.getElementById("mailMsg").textContent = inp.value + " kaydedildi.";
-      inp.value = "";
+    tabLinks.addEventListener("click", () => switchTab("links"));
+    tabPortfolio.addEventListener("click", () => switchTab("portfolio"));
+
+    // Avatar upload & persistence
+    const avatarUploadBtn = document.getElementById("avatarUploadBtn");
+    const changeAvatarTextBtn = document.getElementById("changeAvatarTextBtn");
+    const removeAvatarBtn = document.getElementById("removeAvatarBtn");
+    const avatarFileInput = document.getElementById("avatarFileInput");
+    const avatarBox = document.getElementById("avatarBox");
+
+    function renderAvatar(dataUrl) {
+      if (dataUrl) {
+        avatarBox.innerHTML = `<img src="${dataUrl}" alt="Profil fotoğrafı" />`;
+      } else {
+        avatarBox.innerHTML = `<span id="avatarInitials">SZ</span>`;
+      }
     }
+
+    const savedAvatar = localStorage.getItem(STORAGE_AVATAR_KEY);
+    if (savedAvatar) renderAvatar(savedAvatar);
+
+    avatarUploadBtn.addEventListener("click", () => avatarFileInput.click());
+    changeAvatarTextBtn.addEventListener("click", () => avatarFileInput.click());
+    avatarBox.addEventListener("click", () => avatarFileInput.click());
+
+    avatarFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const result = ev.target.result;
+        try {
+          localStorage.setItem(STORAGE_AVATAR_KEY, result);
+        } catch (_) {}
+        renderAvatar(result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeAvatarBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_AVATAR_KEY);
+      renderAvatar(null);
+    });
+
+    // Mail actions (sznzonedata.tech@gmail.com)
+    const mailDisplayText = document.getElementById("mailDisplayText");
+    const openMailBtn = document.getElementById("openMailBtn");
+    const copyMailBtn = document.getElementById("copyMailBtn");
+    const mailStatus = document.getElementById("mailStatus");
+
+    function getActiveMail() {
+      const val = (mailDisplayText.textContent || DEFAULT_MAIL).trim();
+      return val || DEFAULT_MAIL;
+    }
+
+    openMailBtn.addEventListener("click", () => {
+      if (document.body.classList.contains("is-editing")) return;
+      const addr = getActiveMail();
+      window.location.href = `mailto:${addr}?subject=SZNZONE%20Iletisim`;
+    });
+
+    copyMailBtn.addEventListener("click", async () => {
+      if (document.body.classList.contains("is-editing")) return;
+      const addr = getActiveMail();
+      try {
+        await navigator.clipboard.writeText(addr);
+        mailStatus.textContent = `${addr} panoya kopyalandı.`;
+      } catch (_) {
+        mailStatus.textContent = `E-posta: ${addr}`;
+      }
+    });
+
+    // Editable texts & URLs persistence
+    const editableEls = document.querySelectorAll("[data-edit-key]");
+    const urlEls = document.querySelectorAll("[data-url-key]");
+
+    function loadSavedTexts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_TEXT_KEY);
+        if (!raw) return;
+        const map = JSON.parse(raw);
+        editableEls.forEach((el) => {
+          const key = el.getAttribute("data-edit-key");
+          if (Object.prototype.hasOwnProperty.call(map, key)) {
+            el.textContent = map[key];
+          }
+        });
+      } catch (_) {}
+    }
+
+    function saveAllTexts() {
+      const map = {};
+      editableEls.forEach((el) => {
+        const key = el.getAttribute("data-edit-key");
+        map[key] = el.textContent;
+      });
+      try {
+        localStorage.setItem(STORAGE_TEXT_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function loadSavedUrls() {
+      try {
+        const raw = localStorage.getItem(STORAGE_URL_KEY);
+        if (!raw) return;
+        const map = JSON.parse(raw);
+        urlEls.forEach((el) => {
+          const key = el.getAttribute("data-url-key");
+          if (map[key]) {
+            el.setAttribute("href", map[key]);
+          }
+        });
+      } catch (_) {}
+    }
+
+    function saveUrl(key, newHref) {
+      let map = {};
+      try {
+        map = JSON.parse(localStorage.getItem(STORAGE_URL_KEY) || "{}");
+      } catch (_) {}
+      map[key] = newHref;
+      try {
+        localStorage.setItem(STORAGE_URL_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    loadSavedTexts();
+    loadSavedUrls();
+
+    // Edit link when badge or card is clicked in edit mode
+    function promptLinkEdit(el) {
+      const key = el.getAttribute("data-url-key");
+      if (!key) return;
+      const currentHref = el.getAttribute("href") || "";
+      const titleHint = el.innerText.split("\n")[0] || key;
+      const updated = window.prompt(`"${titleHint}" için yeni bağlantı adresi gir (ör. https://... veya mailto:...)`, currentHref);
+      if (updated !== null && updated.trim() !== "") {
+        const cleanUrl = updated.trim();
+        el.setAttribute("href", cleanUrl);
+        saveUrl(key, cleanUrl);
+      }
+    }
+
+    document.querySelectorAll("[data-edit-url]").forEach((badge) => {
+      badge.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const parentLink = badge.closest("[data-url-key]");
+        if (parentLink) promptLinkEdit(parentLink);
+      });
+    });
+
+    urlEls.forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (document.body.classList.contains("is-editing")) {
+          e.preventDefault();
+          promptLinkEdit(el);
+          return;
+        }
+        const href = (el.getAttribute("href") || "").trim();
+        if (href === "#portfolio" || href === "") {
+          e.preventDefault();
+          switchTab("portfolio");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    // Customize mode toggle
+    const customizeBtn = document.getElementById("customizeBtn");
+    const customizeLabel = document.getElementById("customizeLabel");
+    const resetBtn = document.getElementById("resetBtn");
+    let editing = false;
+
+    customizeBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.body.classList.toggle("is-editing", editing);
+      customizeBtn.classList.toggle("editing", editing);
+      customizeLabel.textContent = editing ? "Kaydet ve Çık" : "Düzenle";
+
+      editableEls.forEach((el) => {
+        el.setAttribute("contenteditable", editing ? "true" : "false");
+      });
+
+      if (!editing) {
+        saveAllTexts();
+        // Sync mailto links if mail address was edited
+        const updatedMail = getActiveMail();
+        const mailLinkEl = document.querySelector('[data-url-key="urlEmail"]');
+        if (mailLinkEl && !localStorage.getItem(STORAGE_URL_KEY)?.includes("urlEmail")) {
+          mailLinkEl.setAttribute("href", `mailto:${updatedMail}`);
+        }
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_TEXT_KEY);
+      localStorage.removeItem(STORAGE_URL_KEY);
+      window.location.reload();
+    });
   </script>
 </body>
 </html>
