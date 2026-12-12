@@ -26,7 +26,7 @@
     .links{display:grid;grid-template-columns:1fr;gap:11px}
     .link-card{min-height:72px;display:flex;align-items:center;gap:9px;padding:11px 10px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.025));color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
     .link-card:hover{transform:translateY(-2px);border-color:#777777;background:var(--panel2)}
-    .link-card:focus-visible,.contact-cta:focus-visible{outline:2px solid #bdbdbd;outline-offset:3px}
+    .link-card:focus-visible,.subscribe-email:focus-visible,.subscribe-button:focus-visible{outline:2px solid #bdbdbd;outline-offset:3px}
     .icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#2a2a2a;color:#fff;font-size:14px;font-weight:800;letter-spacing:-.5px}
     .icon.ig{background:#292929}
     .icon.x{background:#202020}
@@ -36,14 +36,16 @@
     .link-title{display:block;font-size:14px;font-weight:750;line-height:1.25}
     .link-note{display:block;color:var(--muted);font-size:11px;margin-top:4px}
     .arrow{font-size:19px;color:#858585;padding:0 2px}
-    .contact-block{margin-top:22px}
-    .contact-cta{min-height:76px;display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #ffffff;border-radius:17px;background:#ffffff;color:#111111;text-decoration:none;transition:transform .18s ease,background .18s ease}
-    .contact-cta:hover{transform:translateY(-2px);background:#e9e9e9}
-    .contact-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:12px;background:#e5e5e5;font-size:20px}
+    .subscribe-block{margin-top:22px}
+    .subscribe-label{display:block;margin:0 2px 8px;color:var(--muted);font-size:13px;font-weight:700}
+    .subscribe-form{display:flex;gap:8px}
+    .subscribe-email{flex:1;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:14px}
+    .subscribe-button{min-height:46px;padding:10px 16px;border:1px solid #ffffff;border-radius:12px;background:#ffffff;color:#111111;font:inherit;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer;transition:transform .18s ease,background .18s ease}
+    .subscribe-button:hover{transform:translateY(-1px);background:#e9e9e9}
+    .subscribe-note{margin:9px 2px 0;color:var(--muted);font-size:11px;line-height:1.5}
     .contact-copy{flex:1;min-width:0}
     .contact-title{display:block;font-size:16px;font-weight:800}
     .contact-note{display:block;margin-top:4px;font-size:12px;color:#555555}
-    .contact-cta .arrow{color:#333333}
     .mentoring-block{margin-top:22px}
     .mentoring-cta{width:100%;min-height:76px;display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #ffffff;border-radius:17px;background:#111111;color:#ffffff;text-align:left;text-decoration:none;cursor:pointer;font:inherit;transition:transform .18s ease,background .18s ease}
     .mentoring-cta:hover{transform:translateY(-2px);background:#202020}
@@ -65,6 +67,7 @@
     .footer{margin-top:auto;padding-top:30px;text-align:center;color:#777777;font-size:12px;line-height:1.6}
     .footer .dot{color:#bdbdbd;padding:0 5px}
     @media(min-width:700px){.page{padding-top:28px;padding-bottom:42px}.topbar{margin-bottom:40px}.profile{padding-bottom:30px}.avatar-wrap{width:150px;height:150px}h1{font-size:35px}.links{grid-template-columns:repeat(3,minmax(0,1fr))}.link-card{min-height:78px;padding:13px 15px}.icon{width:40px;height:40px;flex-basis:40px}.link-title{font-size:15px}}
+    @media(max-width:360px){.subscribe-form{flex-direction:column}.subscribe-button{width:100%}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
@@ -110,13 +113,14 @@
         </div>
       </form>
     </section>
-    <section class="contact-block" aria-labelledby="contact-heading">
-      <h2 class="section-heading" id="contact-heading">İLETİŞİM</h2>
-      <a class="contact-cta" href="mailto:sznzonedata.tech@gmail.com">
-        <span class="contact-icon" aria-hidden="true">✉</span>
-        <span class="contact-copy"><span class="contact-title" data-tr="İletişime geç" data-en="Get in touch">İletişime geç</span><span class="contact-note" data-tr="E-posta gönder" data-en="Send me an email">E-posta gönder</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+    <section class="subscribe-block" aria-labelledby="subscribe-heading">
+      <h2 class="section-heading" id="subscribe-heading">E-POSTA BÜLTENİ</h2>
+      <label class="subscribe-label" for="subscribe-email" data-tr="E-posta adresiniz" data-en="Your email address">E-posta adresiniz</label>
+      <form id="subscribe-form" class="subscribe-form">
+        <input class="subscribe-email" id="subscribe-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+        <button class="subscribe-button" type="submit"><span data-tr="Abone ol" data-en="Subscribe">Abone ol</span></button>
+      </form>
+      <p class="subscribe-note" data-tr="Abonelik talebi hazır e-posta taslağı olarak açılır; gönderimi e-posta uygulamanızda tamamlarsınız." data-en="Your subscription request opens as a prefilled email draft; complete sending in your email app.">Abonelik talebi hazır e-posta taslağı olarak açılır; gönderimi e-posta uygulamanızda tamamlarsınız.</p>
     </section>
     <footer class="footer"><span id="footer-copy">Bağlantıların için tek adres</span><span class="dot">·</span><span>sznzone</span></footer>
   </main>
@@ -125,19 +129,19 @@
       const button=document.getElementById('language-toggle');
       const bio=document.getElementById('bio');
       const heading=document.getElementById('links-heading');
-      const contactHeading=document.getElementById('contact-heading');
+      const subscribeHeading=document.getElementById('subscribe-heading');
       const footer=document.getElementById('footer-copy');
       const mentoringToggle=document.getElementById('mentoring-toggle');
       const mentoringForm=document.getElementById('mentoring-form');
       const mentoringCancel=document.getElementById('mentoring-cancel');
       let lang='tr';
-      const text={tr:{bio:'Önemli bağlantılarım tek yerde. Bana buradan ulaşabilirsin.',heading:'SOSYAL HESAPLAR',contactHeading:'İLETİŞİM',footer:'Bağlantıların için tek adres',photo:'Tolgahan profil fotoğrafı',button:'EN'},en:{bio:'My important links, all in one place. You can reach me here.',heading:'SOCIAL PROFILES',contactHeading:'CONTACT',footer:'One place for all my links',photo:"Tolgahan's profile photo",button:'TR'}};
+      const text={tr:{bio:'Önemli bağlantılarım tek yerde. Bana buradan ulaşabilirsin.',heading:'SOSYAL HESAPLAR',subscribeHeading:'E-POSTA BÜLTENİ',footer:'Bağlantıların için tek adres',photo:'Tolgahan profil fotoğrafı',button:'EN'},en:{bio:'My important links, all in one place. You can reach me here.',heading:'SOCIAL PROFILES',subscribeHeading:'NEWSLETTER',footer:'One place for all my links',photo:"Tolgahan's profile photo",button:'TR'}};
       button.addEventListener('click',()=>{
         lang=lang==='tr'?'en':'tr';
         document.documentElement.lang=lang;
         bio.textContent=text[lang].bio;
         heading.textContent=text[lang].heading;
-        contactHeading.textContent=text[lang].contactHeading;
+        subscribeHeading.textContent=text[lang].subscribeHeading;
         footer.textContent=text[lang].footer;
         document.querySelector('.avatar').alt=text[lang].photo;
         document.querySelectorAll('[data-tr][data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
@@ -166,6 +170,13 @@
         const body=lang==='tr'
           ? ['Ad Soyad: '+name,'E-posta: '+email,'','Mesaj:',message].join('\n')
           : ['Full name: '+name,'Email: '+email,'','Message:',message].join('\n');
+        window.location.href='mailto:sznzonedata.tech@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      });
+      document.getElementById('subscribe-form').addEventListener('submit',event=>{
+        event.preventDefault();
+        const email=String(new FormData(event.currentTarget).get('email')||'').trim();
+        const subject=lang==='tr'?'E-posta bülteni abonelik talebi':'Newsletter subscription request';
+        const body=lang==='tr'?'Bültene abone olmak istiyorum. E-posta adresim: '+email:'I would like to subscribe to the newsletter. My email address: '+email;
         window.location.href='mailto:sznzonedata.tech@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       });
     })();
