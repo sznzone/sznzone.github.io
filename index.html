@@ -44,6 +44,24 @@
     .contact-title{display:block;font-size:16px;font-weight:800}
     .contact-note{display:block;margin-top:4px;font-size:12px;color:#555555}
     .contact-cta .arrow{color:#333333}
+    .mentoring-block{margin-top:22px}
+    .mentoring-cta{width:100%;min-height:76px;display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #ffffff;border-radius:17px;background:#111111;color:#ffffff;text-align:left;text-decoration:none;cursor:pointer;font:inherit;transition:transform .18s ease,background .18s ease}
+    .mentoring-cta:hover{transform:translateY(-2px);background:#202020}
+    .mentoring-cta:focus-visible,.mentoring-cancel:focus-visible,.mentoring-send:focus-visible{outline:2px solid #bdbdbd;outline-offset:3px}
+    .mentoring-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:12px;background:#ffffff;color:#111111;font-size:13px;font-weight:850}
+    .mentoring-cta .contact-note{color:var(--muted)}
+    .mentoring-form{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+    .mentoring-form[hidden]{display:none}
+    .mentoring-intro{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+    .mentoring-field{display:block;margin-top:13px}
+    .mentoring-field>span{display:block;margin-bottom:6px;font-size:13px;font-weight:700}
+    .mentoring-field input,.mentoring-field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#080808;color:var(--text);font:inherit;font-size:14px}
+    .mentoring-field input:focus-visible,.mentoring-field textarea:focus-visible{outline:2px solid #bdbdbd;outline-offset:2px}
+    .mentoring-field textarea{min-height:110px;resize:vertical}
+    .mentoring-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+    .mentoring-actions button{min-height:42px;padding:10px 14px;border:1px solid #ffffff;border-radius:10px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+    .mentoring-cancel{background:transparent;color:#ffffff}
+    .mentoring-send{background:#ffffff;color:#111111}
     .footer{margin-top:auto;padding-top:30px;text-align:center;color:#777777;font-size:12px;line-height:1.6}
     .footer .dot{color:#bdbdbd;padding:0 5px}
     @media(min-width:700px){.page{padding-top:28px;padding-bottom:42px}.topbar{margin-bottom:40px}.profile{padding-bottom:30px}.avatar-wrap{width:150px;height:150px}h1{font-size:35px}.links{grid-template-columns:repeat(3,minmax(0,1fr))}.link-card{min-height:78px;padding:13px 15px}.icon{width:40px;height:40px;flex-basis:40px}.link-title{font-size:15px}}
@@ -57,8 +75,8 @@
       <button id="language-toggle" class="language" type="button" aria-label="Switch language">EN</button>
     </header>
     <section class="profile" aria-labelledby="profile-name">
-      <div class="avatar-wrap"><img class="avatar" src="profile.jpg" alt="sznzone profil fotoğrafı"></div>
-      <h1 id="profile-name">sznzone</h1>
+      <div class="avatar-wrap"><img class="avatar" src="profile.jpg" alt="Tolgahan profil fotoğrafı"></div>
+      <h1 id="profile-name">Tolgahan</h1>
       <p class="bio" id="bio">Önemli bağlantılarım tek yerde. Bana buradan ulaşabilirsin.</p>
     </section>
     <section aria-labelledby="links-heading">
@@ -74,6 +92,23 @@
           <span class="icon gh" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.5.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></span><span class="link-copy"><span class="link-title" data-tr="GitHub" data-en="GitHub">GitHub</span><span class="link-note" data-tr="Profili aç" data-en="Open profile">Profili aç</span></span><span class="arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
+    </section>
+    <section class="mentoring-block" aria-label="1:1 Mentoring">
+      <button class="mentoring-cta" id="mentoring-toggle" type="button" aria-expanded="false" aria-controls="mentoring-form">
+        <span class="mentoring-icon" aria-hidden="true">1:1</span>
+        <span class="contact-copy"><span class="contact-title">1:1 Mentoring</span><span class="contact-note" data-tr="Birebir görüşme talebi oluştur" data-en="Request a one-to-one session">Birebir görüşme talebi oluştur</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </button>
+      <form id="mentoring-form" class="mentoring-form" hidden>
+        <p class="mentoring-intro" data-tr="Adınızı ve mesajınızı yazın. E-posta uygulamanızda hazır bir taslak açılacak; gönderimi orada tamamlayacaksınız." data-en="Enter your name and message. A prefilled draft will open in your email app; you will complete sending it there.">Adınızı ve mesajınızı yazın. E-posta uygulamanızda hazır bir taslak açılacak; gönderimi orada tamamlayacaksınız.</p>
+        <label class="mentoring-field"><span data-tr="Ad soyad" data-en="Full name">Ad Soyad</span><input id="mentoring-name" name="name" type="text" autocomplete="name" maxlength="120" required></label>
+        <label class="mentoring-field"><span data-tr="E-posta adresi" data-en="Email address">E-posta adresi</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="mentoring-field"><span data-tr="Mesajınız" data-en="Your message">Mesajınız</span><textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+        <div class="mentoring-actions">
+          <button class="mentoring-cancel" id="mentoring-cancel" type="button"><span data-tr="Vazgeç" data-en="Cancel">Vazgeç</span></button>
+          <button class="mentoring-send" type="submit"><span data-tr="E-posta ile devam et" data-en="Continue by email">E-posta ile devam et</span></button>
+        </div>
+      </form>
     </section>
     <section class="contact-block" aria-labelledby="contact-heading">
       <h2 class="section-heading" id="contact-heading">İLETİŞİM</h2>
@@ -92,8 +127,11 @@
       const heading=document.getElementById('links-heading');
       const contactHeading=document.getElementById('contact-heading');
       const footer=document.getElementById('footer-copy');
+      const mentoringToggle=document.getElementById('mentoring-toggle');
+      const mentoringForm=document.getElementById('mentoring-form');
+      const mentoringCancel=document.getElementById('mentoring-cancel');
       let lang='tr';
-      const text={tr:{bio:'Önemli bağlantılarım tek yerde. Bana buradan ulaşabilirsin.',heading:'SOSYAL HESAPLAR',contactHeading:'İLETİŞİM',footer:'Bağlantıların için tek adres',photo:'sznzone profil fotoğrafı',button:'EN'},en:{bio:'My important links, all in one place. You can reach me here.',heading:'SOCIAL PROFILES',contactHeading:'CONTACT',footer:'One place for all my links',photo:'sznzone profile photo',button:'TR'}};
+      const text={tr:{bio:'Önemli bağlantılarım tek yerde. Bana buradan ulaşabilirsin.',heading:'SOSYAL HESAPLAR',contactHeading:'İLETİŞİM',footer:'Bağlantıların için tek adres',photo:'Tolgahan profil fotoğrafı',button:'EN'},en:{bio:'My important links, all in one place. You can reach me here.',heading:'SOCIAL PROFILES',contactHeading:'CONTACT',footer:'One place for all my links',photo:"Tolgahan's profile photo",button:'TR'}};
       button.addEventListener('click',()=>{
         lang=lang==='tr'?'en':'tr';
         document.documentElement.lang=lang;
@@ -105,6 +143,30 @@
         document.querySelectorAll('[data-tr][data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
         button.textContent=text[lang].button;
         document.title=lang==='tr'?'sznzone — Bağlantılarım':'sznzone — My links';
+      });
+      mentoringToggle.addEventListener('click',()=>{
+        const open=mentoringForm.hidden;
+        mentoringForm.hidden=!open;
+        mentoringToggle.setAttribute('aria-expanded',String(open));
+        if(open) document.getElementById('mentoring-name').focus();
+      });
+      mentoringCancel.addEventListener('click',()=>{
+        mentoringForm.reset();
+        mentoringForm.hidden=true;
+        mentoringToggle.setAttribute('aria-expanded','false');
+        mentoringToggle.focus();
+      });
+      mentoringForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        const data=new FormData(mentoringForm);
+        const name=String(data.get('name')||'').trim();
+        const email=String(data.get('email')||'').trim();
+        const message=String(data.get('message')||'').trim();
+        const subject=lang==='tr'?'1:1 Mentoring görüşme talebi':'1:1 Mentoring inquiry';
+        const body=lang==='tr'
+          ? ['Ad Soyad: '+name,'E-posta: '+email,'','Mesaj:',message].join('\n')
+          : ['Full name: '+name,'Email: '+email,'','Message:',message].join('\n');
+        window.location.href='mailto:sznzonedata.tech@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       });
     })();
   </script>
